@@ -448,6 +448,9 @@
   <data name="MNU_CONTEXT_LAYER_LAYERLIST" xml:space="preserve">
     <value>Layer Context Menu in Layer List</value>
   </data>
+  <data name="MNU_CONTEXT_THEME_BIN_LAYERLIST" xml:space="preserve">
+    <value>Theme Bin Context Menu in Layer List</value>
+  </data>
   <data name="MNU_CONTEXT_MAP" xml:space="preserve">
     <value>Map Context Menu</value>
   </data>

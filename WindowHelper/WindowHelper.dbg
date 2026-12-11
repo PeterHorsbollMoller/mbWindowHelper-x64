@@ -1,8 +1,15 @@
-14:12:58 Adding 
-14:12:59 SELINFOSelChangedHandler: Action
-14:12:59    One row was added to the selection
-14:15:49 ----------------------------------------------------------------------------------------------
-14:15:49 Application WindowHelper.MBX 4.1.5 started
-14:15:49 Adding 
-14:15:50 SELINFOSelChangedHandler: Action
-14:15:50    One row was added to the selection
+07:54:06 SELINFOSelChangedHandler: Action
+08:09:28 Closing window (Mapper): 3009 Service Engineers
+08:09:28 Saving settings for window Service Engineers to array
+08:09:28 Comparing statements: Array: 5677 chars. WIN_INFO_CLONE: 5677 chars.
+08:50:26 Legend Designers Map ID: 3010
+08:50:26 Closing window (Legend Designer): 3035 Legend Designer for Incidents,...,BingHybrid
+08:50:26 Saving settings for window Legend Designer for Incidents,...,BingHybrid to array
+08:50:26 Comparing statements: Array: 0 chars. WIN_INFO_CLONE: 0 chars.
+13:51:15 ----------------------------------------------------------------------------------------------
+13:51:15 Application WindowHelper.MBX 4.2.0 started
+13:51:16 Adding 
+13:52:06 ----------------------------------------------------------------------------------------------
+13:52:06 Application WindowHelper.MBX 4.2.1 started
+13:52:07 Adding 
+13:53:18 Select * From Service_Areas Where Name = "Mr. Plymouth" Into Selection

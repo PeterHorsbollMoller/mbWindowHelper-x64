@@ -226,6 +226,7 @@
 '							- Added Resize MapInfo Pro on start up to Options dialog
 '							- Added menu item to theme bin context menu to Select all records from a bin - Individual Themes only								- 
 '4.2.0	20-11-2026 14:16:30	- Release Build
+'4.2.1	11-12-2026 13:38:12	- Select All from Theme Bin menu item added to Options dialog
 '*******************************************************************************
 'Potential new features:
 '	- Check Quick Theme for Database Tables: No Columns show
@@ -272,7 +273,7 @@ Include "Library\Defaults.def"
 'Include "Library\RibbonElements.def"
 
 Define xProgram 		"WindowHelper"
-Define xVersion 		"4.2.0"
+Define xVersion 		"4.2.1"
 Define xYear			"2026"
 
 Define FILE_INI			GetFolderPath$(FOLDER_MI_PREFERENCE) & xProgram & ".ini"
@@ -1128,11 +1129,10 @@ OnError GoTo ErrorOccured
 		End If
 	End If
 
-
 	'***************************************************************
 	' L A Y E R   L I S T   T H E M E   B I N   C O N T E X T   M E N U
 	'***************************************************************
-	If SystemInfo(SYS_INFO_MIVERSION) >= 2300 And SystemInfo(SYS_INFO_MIBUILD_NUMBER) >= 890 Then	'And DLGWHOAddItemToContextMenu(THEMBIN_CTXT_SELECT_FROM_BIN) Then
+	If SystemInfo(SYS_INFO_MIVERSION) >= 2300 And SystemInfo(SYS_INFO_MIBUILD_NUMBER) >= 890 And DLGWHOAddItemToContextMenu(BIN_CTXT_SELECT_ALL_FROM_BIN) Then
 
 		nCtrlIdx = RBNCntxtMenuAddMenuItem(58, "exbinCntxtSelectAllFromBin", GetResItemStr("MNU_SELECT_ALL_FROM_BIN"), "")
 		If nCtrlIdx > 0 Then

@@ -47,6 +47,8 @@ Define	CTRL_CHK_BRW_CLEAR_SELECTION		333
 Define	CTRL_CHK_BRW_FILTER_CELL_VAL		334
 Define	CTRL_CHK_BRW_GROUPBY_COLUMNN		335
 
+Define  CTRL_CHK_BIN_SELECT_ALL				341
+
 Define	CTRL_LST_VIEW_ENTIRE_MAP_TYPE		400
 Define	CTRL_CHK_ZOOM_NORMAL_VECTOR			401
 Define	CTRL_CHK_ZOOM_LOCAL_RASTER			402
@@ -165,7 +167,7 @@ OnError GoTo ErrorOccured
 			Title GetResItemStr("STR_ADD_MENUITEMS_IN_CONTEXT_MENUS")
 		Control PopupMenu		ID CTRL_LST_CONTEXT_MENUS
 			Position 190,20	Width 150
-			Title GetResItemStr("MNU_CONTEXT_LAYER_LAYERLIST") & ";" & GetResItemStr("MNU_CONTEXT_TABLE_TABLELIST") & ";" & GetResItemStr("MNU_CONTEXT_MAP") & ";" & GetResItemStr("MNU_CONTEXT_BROWSER")
+			Title GetResItemStr("MNU_CONTEXT_LAYER_LAYERLIST") & ";" & GetResItemStr("MNU_CONTEXT_TABLE_TABLELIST") & ";" & GetResItemStr("MNU_CONTEXT_MAP") & ";" & GetResItemStr("MNU_CONTEXT_BROWSER") & ";" & GetResItemStr("MNU_CONTEXT_THEME_BIN_LAYERLIST")
 			Calling DLGWHO_CtxtMenuListClicked
 
 		'**STR_CONTEXT_MENU_LAYER
@@ -270,6 +272,13 @@ OnError GoTo ErrorOccured
 			Title GetResItemStr("MNU_GROUP_BY_CURRENT_COLUMN")
 			Value DLGWHOAddItemToContextMenu(BRWS_CTXT_GROUP_BY_CURR_COL)
 			Into marrContextMenuItems(BRWS_CTXT_GROUP_BY_CURR_COL)
+
+		'**STR_CONTEXT_MENU_BROWSER
+		Control CheckBox		ID CTRL_CHK_BIN_SELECT_ALL
+			Position 190,35	Width 150
+			Title GetResItemStr("MNU_SELECT_ALL_FROM_BIN")
+			Value DLGWHOAddItemToContextMenu(BIN_CTXT_SELECT_ALL_FROM_BIN)
+			Into marrContextMenuItems(BIN_CTXT_SELECT_ALL_FROM_BIN)
 
 		Control GroupBox
 			Position 355,5		Width 170		Height 130
@@ -481,28 +490,30 @@ OnError GoTo ErrorOccured
 	End If
 
 	'**Hide all controls
-	Alter Control CTRL_CHK_LAY_APPLY_STYLES		Hide
-	Alter Control CTRL_CHK_LAY_COPYPASTE_PROP	Hide
-	Alter Control CTRL_CHK_LAY_MOVE_TOPBOTTOM	Hide
-	Alter Control CTRL_CHK_LAY_QUICK_THEMES		Hide
-	Alter Control CTRL_CHK_LAY_SAVE_THEMES		Hide
-	Alter Control CTRL_CHK_LAY_CLOSE_TABLE		Hide
+	Alter Control CTRL_CHK_LAY_APPLY_STYLES			Hide
+	Alter Control CTRL_CHK_LAY_COPYPASTE_PROP		Hide
+	Alter Control CTRL_CHK_LAY_MOVE_TOPBOTTOM		Hide
+	Alter Control CTRL_CHK_LAY_QUICK_THEMES			Hide
+	Alter Control CTRL_CHK_LAY_SAVE_THEMES			Hide
+	Alter Control CTRL_CHK_LAY_CLOSE_TABLE			Hide
 	Alter Control CTRL_CHK_LAY_SHOW_IN_WIN_EXPLO	Hide
-	Alter Control CTRL_CHK_LAY_OPEN_TEXTEDITOR	Hide
-	Alter Control CTRL_CHK_LAY_DEFAULT_VIEW		Hide
+	Alter Control CTRL_CHK_LAY_OPEN_TEXTEDITOR		Hide
+	Alter Control CTRL_CHK_LAY_DEFAULT_VIEW			Hide
 
-	Alter Control CTRL_CHK_MAP_WORKSPACE_EXPL	Hide
-	Alter Control CTRL_CHK_MAP_FAST_SYM_RENDER	Hide
+	Alter Control CTRL_CHK_MAP_WORKSPACE_EXPL		Hide
+	Alter Control CTRL_CHK_MAP_FAST_SYM_RENDER		Hide
 
-	Alter Control CTRL_CHK_TAB_BROWSE_FLOATING	Hide
+	Alter Control CTRL_CHK_TAB_BROWSE_FLOATING		Hide
 	Alter Control CTRL_CHK_TAB_SHOW_IN_WIN_EXPLO	Hide
-	Alter Control CTRL_CHK_TAB_OPEN_TEXTEDITOR	Hide
+	Alter Control CTRL_CHK_TAB_OPEN_TEXTEDITOR		Hide
 
-	Alter Control CTRL_CHK_BRW_ZOOM_SELECTION	Hide
-	Alter Control CTRL_CHK_BRW_PAN_SELECTION	Hide
-	Alter Control CTRL_CHK_BRW_CLEAR_SELECTION	Hide
-	Alter Control CTRL_CHK_BRW_FILTER_CELL_VAL	Hide
-	Alter Control CTRL_CHK_BRW_GROUPBY_COLUMNN	Hide
+	Alter Control CTRL_CHK_BRW_ZOOM_SELECTION		Hide
+	Alter Control CTRL_CHK_BRW_PAN_SELECTION		Hide
+	Alter Control CTRL_CHK_BRW_CLEAR_SELECTION		Hide
+	Alter Control CTRL_CHK_BRW_FILTER_CELL_VAL		Hide
+	Alter Control CTRL_CHK_BRW_GROUPBY_COLUMNN		Hide
+
+	Alter Control CTRL_CHK_BIN_SELECT_ALL			Hide
 
 	'**Show controls for the selected context menu
 	'GetResItemStr("STR_CONTEXT_MENU_LAYER") & ";" & GetResItemStr("STR_CONTEXT_MENU_TABLE") & ";" & GetResItemStr("STR_CONTEXT_MENU_MAP") & ";" & GetResItemStr("STR_CONTEXT_MENU_BROWSER")
@@ -530,6 +541,9 @@ OnError GoTo ErrorOccured
 			Alter Control CTRL_CHK_BRW_CLEAR_SELECTION	Show
 			Alter Control CTRL_CHK_BRW_FILTER_CELL_VAL	Show
 			Alter Control CTRL_CHK_BRW_GROUPBY_COLUMNN	Show
+		Case 5	'MNU_CONTEXT_THEME_BIN_LAYERLIST
+			Alter Control CTRL_CHK_BIN_SELECT_ALL		SHOW
+
 	End Case
 
 	Exit Sub
@@ -659,7 +673,7 @@ End Function
 ' Property
 '**********************************************************************************************''
 Sub DLGWHOSetAddItemToContextMenu(	  ByVal nMenuItem As Integer		'See defines in DLGWHOWindowHelperOptions.def
-							, ByVal bValue As Logical)
+									, ByVal bValue As Logical)
 
 OnError GoTo ErrorOccured
 
@@ -672,7 +686,7 @@ ErrorOccured:
 End Sub
 '**********************************************************************************************''
 Function DLGWHOAddItemToContextMenu(  ByVal nMenuItem As Integer		'See defines in DLGWHOWindowHelperOptions.def
-							) As Logical
+									) As Logical
 
 OnError GoTo ErrorOccured
 

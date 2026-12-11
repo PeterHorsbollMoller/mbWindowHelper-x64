@@ -448,6 +448,9 @@
   <data name="MNU_CONTEXT_LAYER_LAYERLIST" xml:space="preserve">
     <value>Lagets kontekstmenu i Laglisten</value>
   </data>
+  <data name="MNU_CONTEXT_THEME_BIN_LAYERLIST" xml:space="preserve">
+    <value>Tematisk gruppes kontekstmenu i Laglisten</value>
+  </data>
   <data name="MNU_CONTEXT_MAP" xml:space="preserve">
     <value>Kontekstmenu i kortvinduet</value>
   </data>

@@ -1087,6 +1087,15 @@ namespace WindowHelper.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Theme Bin Context Menu in Layer List.
+        /// </summary>
+        internal static string MNU_CONTEXT_THEME_BIN_LAYERLIST {
+            get {
+                return ResourceManager.GetString("MNU_CONTEXT_THEME_BIN_LAYERLIST", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Copy Layer Properties.
         /// </summary>
         internal static string MNU_COPY_LAYER_PROPERTIES {
